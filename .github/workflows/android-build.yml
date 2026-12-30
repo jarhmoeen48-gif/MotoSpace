@@ -13,8 +13,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Unzip MotoSpace project
-        run: unzip -o MotoSpace-v2-GitHub-Complete.zip
+      - name: Unzip MotoSpace v3 if uploaded as zip
+        run: |
+          if [ -f "MotoSpace-v3-UltraLite.zip" ]; then
+            unzip -o MotoSpace-v3-UltraLite.zip
+          fi
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
