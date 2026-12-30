@@ -2,7 +2,7 @@ name: Build Moto Space APK
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "master" ]
   workflow_dispatch:
 
 jobs:
@@ -12,6 +12,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Unzip MotoSpace project
+        run: unzip -o MotoSpace-v2-GitHub-Complete.zip
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
